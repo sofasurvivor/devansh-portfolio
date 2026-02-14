@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devansh Kharwar — Student Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Devansh Kumar Kharwar — a driven student from Varanasi excelling in academics, sports, arts & cultural activities.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --bg: #0a0e1a;
+            --bg2: #111827;
+            --card: rgba(99, 102, 241, .06);
+            --border: rgba(99, 102, 241, .15);
+            --primary: #818cf8;
+            --primary2: #6366f1;
+            --electric: #a78bfa;
+            --cyan: #22d3ee;
+            --rose: #fb7185;
+            --emerald: #34d399;
+            --amber: #fbbf24;
+            --text: #e2e8f0;
+            --text2: #94a3b8;
+            --glow: rgba(99, 102, 241, .25)
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(24px) saturate(180%);
+            background: rgba(10, 14, 26, .7);
+            border-bottom: 1px solid var(--border)
+        }
+
+        .nav-logo {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none
+        }
+
+        .nav-links a {
+            color: var(--text2);
+            text-decoration: none;
+            font-size: .85rem;
+            font-weight: 500;
+            transition: all .3s;
+            position: relative;
+            padding: 6px 14px;
+            border-radius: 8px
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(99, 102, 241, .1)
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero-mesh {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(99, 102, 241, .15), transparent 55%),
+                radial-gradient(ellipse at 80% 70%, rgba(34, 211, 238, .1), transparent 55%),
+                radial-gradient(ellipse at 50% 50%, rgba(167, 139, 250, .08), transparent 60%)
+        }
+
+        .grid-lines {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(99, 102, 241, .03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, .03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite
+        }
+
+        @keyframes gridMove {
+            to {
+                transform: translateY(60px)
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            z-index: 2;
+            padding: 0 20px
+        }
+
+        .hero-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: .8rem;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            background: rgba(99, 102, 241, .06);
+            backdrop-filter: blur(10px)
+        }
+
+        .hero-chip::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--emerald);
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .5;
+                transform: scale(1.5)
+            }
+        }
+
+        .hero-name {
+            font-family: 'Sora', sans-serif;
+            font-size: clamp(3rem, 9vw, 7rem);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 10%, var(--primary) 45%, var(--cyan) 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textShimmer 8s ease-in-out infinite
+        }
+
+        @keyframes textShimmer {
+
+            0%,
+            100% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+        }
+
+        .hero-tagline {
+            font-size: 1.15rem;
+            color: var(--text2);
+            font-weight: 300;
+            max-width: 550px;
+            margin: 0 auto 44px;
+            line-height: 1.7
+        }
+
+        .hero-metrics {
+            display: flex;
+            gap: 48px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .metric {
+            text-align: center
+        }
+
+        .metric-value {
+            font-family: 'Sora', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--amber), var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .metric-label {
+            font-size: .75rem;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 4px
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--text2);
+            font-size: .7rem;
+            letter-spacing: 3px;
+            animation: bobble 2.5s infinite
+        }
+
+        @keyframes bobble {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0)
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(8px)
+            }
+        }
+
+        .scroll-bar {
+            width: 2px;
+            height: 28px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+            border-radius: 2px
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 100px 6%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative
+        }
+
+        .section-header {
+            margin-bottom: 60px
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: .75rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            margin-bottom: 12px
+        }
+
+        .section-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .section-desc {
+            color: var(--text2);
+            font-size: .95rem;
+            max-width: 480px;
+            line-height: 1.7
+        }
+
+        /* ===== ABOUT ===== */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center
+        }
+
+        .about-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, .05), rgba(34, 211, 238, .03));
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            transition: all .5s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        .about-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 64px rgba(99, 102, 241, .12);
+            border-color: var(--primary)
+        }
+
+        .info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 22px
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, .02);
+            transition: background .3s
+        }
+
+        .info-item:hover {
+            background: rgba(99, 102, 241, .08)
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--primary2), var(--electric))
+        }
+
+        .info-label {
+            font-size: .7rem;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 1.5px
+        }
+
+        .info-value {
+            font-size: .95rem;
+            font-weight: 600;
+            color: #fff
+        }
+
+        .about-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+
+        .avatar-hex {
+            width: 260px;
+            height: 260px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background: linear-gradient(135deg, var(--primary2), var(--cyan));
+            padding: 4px;
+            animation: morph 8s ease-in-out infinite
+        }
+
+        @keyframes morph {
+
+            0%,
+            100% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%
+            }
+
+            25% {
+                border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%
+            }
+
+            50% {
+                border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%
+            }
+
+            75% {
+                border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%
+            }
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Sora', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, rgba(99, 102, 241, .15), rgba(34, 211, 238, .15));
+            color: #fff
+        }
+
+        .float-tag {
+            position: absolute;
+            padding: 10px 18px;
+            border-radius: 16px;
+            background: rgba(10, 14, 26, .8);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            font-size: .8rem;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap
+        }
+
+        .ft1 {
+            top: 5%;
+            right: -10%;
+            animation: floatTag 4s ease-in-out infinite
+        }
+
+        .ft2 {
+            bottom: 15%;
+            left: -5%;
+            animation: floatTag 5s ease-in-out infinite .5s
+        }
+
+        .ft3 {
+            top: 55%;
+            right: -15%;
+            animation: floatTag 4.5s ease-in-out infinite 1s
+        }
+
+        @keyframes floatTag {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-14px)
+            }
+        }
+
+        /* ===== JOURNEY ===== */
+        .journey-track {
+            position: relative;
+            padding-left: 44px
+        }
+
+        .journey-track::before {
+            content: '';
+            position: absolute;
+            left: 16px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary), var(--cyan), var(--emerald), var(--amber))
+        }
+
+        .journey-node {
+            position: relative;
+            margin-bottom: 48px;
+            padding-left: 32px
+        }
+
+        .journey-dot {
+            position: absolute;
+            left: -36px;
+            top: 10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid var(--bg);
+            box-shadow: 0 0 20px var(--glow);
+            z-index: 2
+        }
+
+        .journey-year {
+            font-size: .82rem;
+            color: var(--cyan);
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 1px
+        }
+
+        .journey-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            backdrop-filter: blur(16px);
+            transition: all .4s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        .journey-card:hover {
+            transform: translateX(8px);
+            border-color: var(--primary);
+            box-shadow: 0 16px 48px rgba(99, 102, 241, .1)
+        }
+
+        .journey-school {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px
+        }
+
+        .journey-detail {
+            font-size: .85rem;
+            color: var(--text2);
+            margin-bottom: 10px
+        }
+
+        .journey-highlight {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, .1), rgba(251, 113, 133, .1));
+            border: 1px solid rgba(251, 191, 36, .2);
+            font-size: .85rem;
+            color: var(--amber);
+            font-weight: 600
+        }
+
+        /* ===== ACHIEVEMENTS ===== */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px
+        }
+
+        .achievement-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            backdrop-filter: blur(20px);
+            transition: all .4s cubic-bezier(.4, 0, .2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden
+        }
+
+        .achievement-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--cyan), var(--emerald));
+            transform: scaleX(0);
+            transition: transform .5s;
+            transform-origin: left
+        }
+
+        .achievement-card:hover::after {
+            transform: scaleX(1)
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 24px 64px rgba(99, 102, 241, .12);
+            border-color: var(--primary)
+        }
+
+        .ach-badge {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 18px
+        }
+
+        .ach-badge.academic {
+            background: linear-gradient(135deg, rgba(99, 102, 241, .2), rgba(99, 102, 241, .08))
+        }
+
+        .ach-badge.sports {
+            background: linear-gradient(135deg, rgba(34, 211, 153, .2), rgba(34, 211, 153, .08))
+        }
+
+        .ach-badge.cultural {
+            background: linear-gradient(135deg, rgba(251, 191, 36, .2), rgba(251, 191, 36, .08))
+        }
+
+        .ach-badge.special {
+            background: linear-gradient(135deg, rgba(251, 113, 133, .2), rgba(251, 113, 133, .08))
+        }
+
+        .ach-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px
+        }
+
+        .ach-school {
+            font-size: .82rem;
+            color: var(--cyan);
+            margin-bottom: 6px;
+            font-weight: 500
+        }
+
+        .ach-desc {
+            font-size: .82rem;
+            color: var(--text2);
+            line-height: 1.6
+        }
+
+        .ach-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border)
+        }
+
+        .ach-class,
+        .ach-year {
+            font-size: .78rem;
+            color: var(--text2)
+        }
+
+        .ach-hint {
+            font-size: .7rem;
+            color: var(--primary);
+            opacity: .6;
+            margin-top: 10px;
+            text-align: center
+        }
+
+        /* ===== SKILLS ===== */
+        .skills-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px
+        }
+
+        .skill-tile {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            text-align: center;
+            transition: all .4s;
+            backdrop-filter: blur(16px);
+            position: relative;
+            overflow: hidden
+        }
+
+        .skill-tile:hover {
+            transform: translateY(-8px) scale(1.04);
+            border-color: var(--primary);
+            box-shadow: 0 16px 48px rgba(99, 102, 241, .12)
+        }
+
+        .skill-tile::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, .1), transparent 60%);
+            opacity: 0;
+            transition: opacity .4s
+        }
+
+        .skill-tile:hover::before {
+            opacity: 1
+        }
+
+        .skill-icon {
+            font-size: 2.4rem;
+            margin-bottom: 14px;
+            display: block
+        }
+
+        .skill-title {
+            font-family: 'Sora', sans-serif;
+            font-size: .95rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px
+        }
+
+        .skill-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, .06);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px
+        }
+
+        .skill-progress {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--cyan));
+            transition: width 1.5s ease
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 26, .92);
+            backdrop-filter: blur(16px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .4s ease
+        }
+
+        .lightbox-overlay.active {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .15);
+            color: #fff;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all .3s;
+            backdrop-filter: blur(10px)
+        }
+
+        .lightbox-close:hover {
+            background: rgba(251, 113, 133, .3);
+            border-color: var(--rose);
+            transform: rotate(90deg)
+        }
+
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 16px;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, .6);
+            transform: scale(.9);
+            transition: transform .4s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        .lightbox-overlay.active .lightbox-img {
+            transform: scale(1)
+        }
+
+        .lightbox-hint {
+            position: absolute;
+            bottom: 20px;
+            color: var(--text2);
+            font-size: .75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 60px 6%;
+            border-top: 1px solid var(--border)
+        }
+
+        footer p {
+            color: var(--text2);
+            font-size: .85rem
+        }
+
+        .footer-name {
+            background: linear-gradient(90deg, var(--primary), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700
+        }
+
+        /* ===== AMBIENT ===== */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: -1
+        }
+
+        .ao1 {
+            width: 450px;
+            height: 450px;
+            background: rgba(99, 102, 241, .06);
+            top: 5%;
+            left: -8%
+        }
+
+        .ao2 {
+            width: 380px;
+            height: 380px;
+            background: rgba(34, 211, 238, .04);
+            bottom: 15%;
+            right: -5%
+        }
+
+        .ao3 {
+            width: 320px;
+            height: 320px;
+            background: rgba(167, 139, 250, .04);
+            top: 45%;
+            left: 35%
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .about-layout {
+                grid-template-columns: 1fr;
+                gap: 40px
+            }
+
+            .hero-metrics {
+                gap: 28px
+            }
+
+            .nav-links {
+                display: none
+            }
+
+            .achievement-grid {
+                grid-template-columns: 1fr
+            }
+
+            section {
+                padding: 60px 5%
+            }
+
+            .float-tag {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-orb ao1"></div>
+    <div class="ambient-orb ao2"></div>
+    <div class="ambient-orb ao3"></div>
+
+    <nav>
+        <div class="nav-logo">DK.</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#journey">Journey</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#skills">Skills</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-mesh"></div>
+        <div class="grid-lines"></div>
+        <div class="hero-content" data-aos="zoom-in" data-aos-duration="1200">
+            <div class="hero-chip">Student Portfolio</div>
+            <h1 class="hero-name">Devansh<br>Kharwar</h1>
+            <p class="hero-tagline">A passionate and ambitious student from Varanasi dedicated to academic excellence,
+                sports prowess, and creative expression.</p>
+            <div class="hero-metrics">
+                <div class="metric">
+                    <div class="metric-value">9+</div>
+                    <div class="metric-label">Awards</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">3</div>
+                    <div class="metric-label">Schools</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">IX</div>
+                    <div class="metric-label">Current Class</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">SCROLL<div class="scroll-bar"></div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-header" data-aos="fade-up">
+            <div class="section-tag">// About Me</div>
+            <h2 class="section-title">Who I Am</h2>
+            <p class="section-desc">A well-rounded student with a passion for learning, creativity, and sportsmanship.
+                Building a strong future, one achievement at a time.</p>
+        </div>
+        <div class="about-layout">
+            <div class="about-card" data-aos="fade-right" data-aos-duration="800">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-icon">👤</div>
+                        <div>
+                            <div class="info-label">Full Name</div>
+                            <div class="info-value">Devansh Kumar Kharwar</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">🏫</div>
+                        <div>
+                            <div class="info-label">School</div>
+                            <div class="info-value">Sunbeam Suncity (School & Hostel)</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📚</div>
+                        <div>
+                            <div class="info-label">Current Class</div>
+                            <div class="info-value">Class IX, Section E</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div>
+                            <div class="info-label">City</div>
+                            <div class="info-value">Varanasi, Uttar Pradesh</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">🎯</div>
+                        <div>
+                            <div class="info-label">Strengths</div>
+                            <div class="info-value">Academics, Sports, Arts & Creativity</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual" data-aos="fade-left" data-aos-duration="800">
+                <div class="avatar-hex">
+                    <div class="avatar-inner">D</div>
+                </div>
+                <div class="float-tag ft1">🏃 Athletic</div>
+                <div class="float-tag ft2">🎨 Creative</div>
+                <div class="float-tag ft3">⭐ Achiever</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="journey">
+        <div class="section-header" data-aos="fade-up">
+            <div class="section-tag">// Academic Journey</div>
+            <h2 class="section-title">My Path</h2>
+            <p class="section-desc">From the first steps of learning to becoming a well-rounded achiever.</p>
+        </div>
+        <div class="journey-track">
+            <div class="journey-node" data-aos="fade-up" data-aos-delay="0">
+                <div class="journey-dot"></div>
+                <div class="journey-year">2025 – 2026</div>
+                <div class="journey-card">
+                    <div class="journey-school">Sunbeam Suncity (School & Hostel)</div>
+                    <div class="journey-detail">Class IX, Section E — Varanasi</div>
+                    <div class="journey-highlight">🏆 Most Aware Child Award</div>
+                </div>
+            </div>
+            <div class="journey-node" data-aos="fade-up" data-aos-delay="100">
+                <div class="journey-dot"></div>
+                <div class="journey-year">2024 – 2025</div>
+                <div class="journey-card">
+                    <div class="journey-school">Sunbeam Suncity (School & Hostel)</div>
+                    <div class="journey-detail">Class VIII, Section C — Varanasi</div>
+                    <div class="journey-highlight">💻 Best Online Etiquettes Award</div>
+                </div>
+            </div>
+            <div class="journey-node" data-aos="fade-up" data-aos-delay="200">
+                <div class="journey-dot"></div>
+                <div class="journey-year">2022 – 2023</div>
+                <div class="journey-card">
+                    <div class="journey-school">Muni Public School / Dalimss Sunbeam</div>
+                    <div class="journey-detail">Class VI – VII — Varanasi</div>
+                    <div class="journey-highlight">🎨 Manifest Art Festival + 2nd Rank + Relay Race 1st</div>
+                </div>
+            </div>
+            <div class="journey-node" data-aos="fade-up" data-aos-delay="300">
+                <div class="journey-dot"></div>
+                <div class="journey-year">2022</div>
+                <div class="journey-card">
+                    <div class="journey-school">Prof. Harihar Nath Tripathi Foundation</div>
+                    <div class="journey-detail">Distinguished Student Award</div>
+                    <div class="journey-highlight">🌟 Excellence in Education & Social Service</div>
+                </div>
+            </div>
+            <div class="journey-node" data-aos="fade-up" data-aos-delay="400">
+                <div class="journey-dot"></div>
+                <div class="journey-year">2018 – 2019</div>
+                <div class="journey-card">
+                    <div class="journey-school">Muni Public School</div>
+                    <div class="journey-detail">Class I – II — Varanasi (Awaleshpur Campus)</div>
+                    <div class="journey-highlight">🎭 Most Creative + Best Participation + Kashi Gano Pratiyogita III
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements">
+        <div class="section-header" data-aos="fade-up">
+            <div class="section-tag">// Achievements</div>
+            <h2 class="section-title">Awards & Certificates</h2>
+            <p class="section-desc">Recognitions earned through hard work, dedication, and passion.</p>
+        </div>
+        <div class="achievement-grid">
+
+            <!-- 1. Most Aware Child — Sunbeam, Class IX, 2026 -->
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="0"
+                data-cert="certs/03-most-aware-child.jpeg">
+                <div class="ach-badge academic">🧠</div>
+                <div class="ach-title">Most Aware Child</div>
+                <div class="ach-school">Sunbeam Suncity (School & Hostel)</div>
+                <div class="ach-desc">Recognized for being the most aware and attentive student in Class IX.</div>
+                <div class="ach-footer"><span class="ach-class">Class IX, Section E</span><span
+                        class="ach-year">2026</span></div>
+                <div class="ach-hint">👆 Click to view certificate</div>
+            </div>
+
+            <!-- 2. Best Online Etiquettes — Sunbeam, Class VIII, 2025 -->
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="50"
+                data-cert="certs/06-best-online-etiquettes.jpeg">
+                <div class="ach-badge academic">💻</div>
+                <div class="ach-title">Best Online Etiquettes</div>
+                <div class="ach-school">Sunbeam Suncity (School & Hostel)</div>
+                <div class="ach-desc">Awarded for exemplary online behavior and digital etiquette in virtual learning.
+                </div>
+                <div class="ach-footer"><span class="ach-class">Class VIII, Section C</span><span
+                        class="ach-year">2025</span></div>
+                <div class="ach-hint">👆 Click to view certificate</div>
+            </div>
+
+            <!-- 3. 2nd Rank — Muni Public, Class VII, 2022-23 -->
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="100"
+                data-cert="certs/08-2nd-rank-relay-race-1st.jpeg">
+                <div class="ach-badge academic">🥈</div>
+                <div class="ach-title">Secured 2nd Rank</div>
+                <div class="ach-school">Muni Public School</div>
+                <div class="ach-desc">Outstanding academic performance, securing 2nd position in class.</div>
+                <div class="ach-footer"><span class="ach-class">Class VII, Section A</span><span
+                        class="ach-year">2022–23</span></div>
+                <div class="ach-hint">👆 Click to view certificate</div>
+            </div>
+
+            <!-- 4. Relay Race 1st Position — Muni Public, Class VI -->
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="150"
+                data-cert="certs/08-2nd-rank-relay-race-1st.jpeg">
+                <div class="ach-badge sports">🏃</div>
+                <div class="ach-title">Relay Race — 1st Position</div>
+                <div class="ach-school">Muni Public School</div>
+                <div class="ach-desc">Won first place in the Relay Race inter-class competition.</div>
+                <div class="ach-footer"><span class="ach-class">Class VI, Section A</span><span
+                        class="ach-year">2022</span></div>
+                <div class="ach-hint">👆 Click to view certificate</div>
+            </div>
+
+            <!-- 5. Manifest Art Festival — Dalimss Sunbeam, Class VI, 2022-23 -->
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="200"
+                data-cert="certs/09-manifest-art-festival.jpeg">
+                <div class="ach-badge cultural">🎨</div>
+                <div class="ach-title">Manifest Art Festival</div>
+                <div class="ach-school">Dalimss Sunbeam School, Varanasi</div>
+                <div class="ach-desc">Participation in painting at the 7th Surinderbala Inter School Art Festival —
+                    expressing creativity beautifully.</div>
+                <div class="ach-footer"><span class="ach-class">Class VI</span><span class="ach-year">2022–23</span>
+                </div>
+                <div class="ach-hint">👆 Click to view certificate</div>
+            </div>
+
+            <!-- 6. Distinguished Student Award 2022 -->
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="250"
+                data-cert="certs/05-distinguished-student-award.jpeg">
+                <div class="ach-badge special">🌟</div>
+                <div class="ach-title">Distinguished Student Award</div>
+                <div class="ach-school">Prof. Harihar Nath Tripathi Foundation</div>
+                <div class="ach-desc">Felicitated for excellence in Education and Social Service on the occasion of
+                    Children's Day.</div>
+                <div class="ach-footer"><span class="ach-class">Foundation Award</span><span
+                        class="ach-year">2022</span></div>
+                <div class="ach-hint">👆 Click to view certificate</div>
+            </div>
+
+            <!-- 7. Children's Day Cultural Programme — BHU, 2019 -->
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="300"
+                data-cert="certs/04-childrens-day-bhu.jpeg">
+                <div class="ach-badge cultural">🎭</div>
+                <div class="ach-title">Children's Day Cultural Programme</div>
+                <div class="ach-school">Banaras Hindu University (BHU)</div>
+                <div class="ach-desc">Participated in the Inter School Cultural Programme at BHU's New Lecture Theatre
+                    Complex.</div>
+                <div class="ach-footer"><span class="ach-class">Participation</span><span class="ach-year">Nov
+                        2019</span></div>
+                <div class="ach-hint">👆 Click to view certificate</div>
+            </div>
+
+            <!-- 8. Most Creative — Muni Public, Class II, 2018-19 -->
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="350"
+                data-cert="certs/02-most-creative.jpeg">
+                <div class="ach-badge cultural">✨</div>
+                <div class="ach-title">Most Creative — Excellent</div>
+                <div class="ach-school">Muni Public School</div>
+                <div class="ach-desc">Awarded "Excellent" for distinctive performance in the Most Creative category.
+                </div>
+                <div class="ach-footer"><span class="ach-class">Class II</span><span class="ach-year">2018–19</span>
+                </div>
+                <div class="ach-hint">👆 Click to view certificate</div>
+            </div>
+
+            <!-- 9. Annual Function Best Participation — Muni Public, Class II, 2019 -->
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="400"
+                data-cert="certs/07-annual-function-best-participation.jpeg">
+                <div class="ach-badge cultural">🎪</div>
+                <div class="ach-title">Annual Function — Best Participation</div>
+                <div class="ach-school">Muni Public School</div>
+                <div class="ach-desc">Best participation award in the Annual Function of 2019.</div>
+                <div class="ach-footer"><span class="ach-class">Class II</span><span class="ach-year">Feb 2019</span>
+                </div>
+                <div class="ach-hint">👆 Click to view certificate</div>
+            </div>
+
+            <!-- 10. Kashi Gano Pratiyogita — Muni Public, Class I, 2019 -->
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="450"
+                data-cert="certs/01-kashi-gano-pratiyogita.jpeg">
+                <div class="ach-badge sports">🎤</div>
+                <div class="ach-title">Kashi Gano Pratiyogita — III Position</div>
+                <div class="ach-school">Muni Public School</div>
+                <div class="ach-desc">Secured 3rd place in the Kashi Gano Pratiyogita singing competition.</div>
+                <div class="ach-footer"><span class="ach-class">Class I, Group B</span><span class="ach-year">Apr
+                        2019</span></div>
+                <div class="ach-hint">👆 Click to view certificate</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="section-header" data-aos="fade-up">
+            <div class="section-tag">// Skills & Interests</div>
+            <h2 class="section-title">What I Excel At</h2>
+            <p class="section-desc">Areas of strength built through years of practice and passion.</p>
+        </div>
+        <div class="skills-showcase">
+            <div class="skill-tile" data-aos="zoom-in" data-aos-delay="0">
+                <span class="skill-icon">📖</span>
+                <div class="skill-title">Academics</div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:88%"></div>
+                </div>
+            </div>
+            <div class="skill-tile" data-aos="zoom-in" data-aos-delay="80">
+                <span class="skill-icon">🏃</span>
+                <div class="skill-title">Sports</div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:92%"></div>
+                </div>
+            </div>
+            <div class="skill-tile" data-aos="zoom-in" data-aos-delay="160">
+                <span class="skill-icon">🎨</span>
+                <div class="skill-title">Art & Painting</div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:85%"></div>
+                </div>
+            </div>
+            <div class="skill-tile" data-aos="zoom-in" data-aos-delay="240">
+                <span class="skill-icon">🎤</span>
+                <div class="skill-title">Singing</div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:82%"></div>
+                </div>
+            </div>
+            <div class="skill-tile" data-aos="zoom-in" data-aos-delay="320">
+                <span class="skill-icon">🤝</span>
+                <div class="skill-title">Teamwork</div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:90%"></div>
+                </div>
+            </div>
+            <div class="skill-tile" data-aos="zoom-in" data-aos-delay="400">
+                <span class="skill-icon">💡</span>
+                <div class="skill-title">Creativity</div>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:88%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-overlay" id="lightbox">
+        <div class="lightbox-close" id="lightboxClose">✕</div>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="Certificate">
+        <div class="lightbox-hint">Click outside or press ESC to close</div>
+    </div>
+
+    <footer>
+        <p>© 2026 <span class="footer-name">Devansh Kumar Kharwar</span> — Student Portfolio. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, duration: 700, easing: 'ease-out-cubic' });
+
+        // Ambient orb parallax
+        document.addEventListener('mousemove', e => {
+            const x = (e.clientX / window.innerWidth - .5) * 20;
+            const y = (e.clientY / window.innerHeight - .5) * 20;
+            document.querySelectorAll('.ambient-orb').forEach((o, i) => {
+                o.style.transform = `translate(${x * (i + 1) * .4}px, ${y * (i + 1) * .4}px)`;
+            });
+            const h = document.querySelector('.hero-content');
+            if (h) h.style.transform = `rotateX(${-y * .1}deg) rotateY(${x * .1}deg)`;
+        });
+
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        document.querySelectorAll('.achievement-card[data-cert]').forEach(card => {
+            card.addEventListener('click', () => {
+                lightboxImg.src = card.dataset.cert;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', e => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+
+</html>
