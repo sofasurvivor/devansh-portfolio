@@ -1,1305 +1,724 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Devansh Kharwar — Student Portfolio</title>
-    <meta name="description"
-        content="Portfolio of Devansh Kumar Kharwar — a driven student from Varanasi excelling in academics, sports, arts & cultural activities.">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <meta name="description" content="Portfolio of Devansh Kumar Kharwar — student achiever from Varanasi.">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box
-        }
-
-        :root {
-            --bg: #0a0e1a;
-            --bg2: #111827;
-            --card: rgba(99, 102, 241, .06);
-            --border: rgba(99, 102, 241, .15);
-            --primary: #818cf8;
-            --primary2: #6366f1;
-            --electric: #a78bfa;
-            --cyan: #22d3ee;
-            --rose: #fb7185;
-            --emerald: #34d399;
-            --amber: #fbbf24;
-            --text: #e2e8f0;
-            --text2: #94a3b8;
-            --glow: rgba(99, 102, 241, .25)
-        }
-
-        html {
-            scroll-behavior: smooth
-        }
-
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden
-        }
-
-        ::-webkit-scrollbar {
-            width: 5px
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--bg)
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 5px
-        }
-
-        /* ===== NAV ===== */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            padding: 16px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 100;
-            backdrop-filter: blur(24px) saturate(180%);
-            background: rgba(10, 14, 26, .7);
-            border-bottom: 1px solid var(--border)
-        }
-
-        .nav-logo {
-            font-family: 'Sora', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--primary), var(--cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            list-style: none
-        }
-
-        .nav-links a {
-            color: var(--text2);
-            text-decoration: none;
-            font-size: .85rem;
-            font-weight: 500;
-            transition: all .3s;
-            position: relative;
-            padding: 6px 14px;
-            border-radius: 8px
-        }
-
-        .nav-links a:hover {
-            color: #fff;
-            background: rgba(99, 102, 241, .1)
-        }
-
-        /* ===== HERO ===== */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden
-        }
-
-        .hero-mesh {
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(ellipse at 20% 30%, rgba(99, 102, 241, .15), transparent 55%),
-                radial-gradient(ellipse at 80% 70%, rgba(34, 211, 238, .1), transparent 55%),
-                radial-gradient(ellipse at 50% 50%, rgba(167, 139, 250, .08), transparent 60%)
-        }
-
-        .grid-lines {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(99, 102, 241, .03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(99, 102, 241, .03) 1px, transparent 1px);
-            background-size: 60px 60px;
-            animation: gridMove 20s linear infinite
-        }
-
-        @keyframes gridMove {
-            to {
-                transform: translateY(60px)
-            }
-        }
-
-        .hero-content {
-            position: relative;
-            text-align: center;
-            z-index: 2;
-            padding: 0 20px
-        }
-
-        .hero-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 20px;
-            border: 1px solid var(--border);
-            border-radius: 100px;
-            font-size: .8rem;
-            color: var(--primary);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 28px;
-            background: rgba(99, 102, 241, .06);
-            backdrop-filter: blur(10px)
-        }
-
-        .hero-chip::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--emerald);
-            border-radius: 50%;
-            animation: pulse-dot 2s infinite
-        }
-
-        @keyframes pulse-dot {
-
-            0%,
-            100% {
-                opacity: 1;
-                transform: scale(1)
-            }
-
-            50% {
-                opacity: .5;
-                transform: scale(1.5)
-            }
-        }
-
-        .hero-name {
-            font-family: 'Sora', sans-serif;
-            font-size: clamp(3rem, 9vw, 7rem);
-            font-weight: 800;
-            line-height: 1.05;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #fff 10%, var(--primary) 45%, var(--cyan) 80%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: textShimmer 8s ease-in-out infinite
-        }
-
-        @keyframes textShimmer {
-
-            0%,
-            100% {
-                background-position: 0% 50%
-            }
-
-            50% {
-                background-position: 100% 50%
-            }
-        }
-
-        .hero-tagline {
-            font-size: 1.15rem;
-            color: var(--text2);
-            font-weight: 300;
-            max-width: 550px;
-            margin: 0 auto 44px;
-            line-height: 1.7
-        }
-
-        .hero-metrics {
-            display: flex;
-            gap: 48px;
-            justify-content: center;
-            flex-wrap: wrap
-        }
-
-        .metric {
-            text-align: center
-        }
-
-        .metric-value {
-            font-family: 'Sora', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--amber), var(--rose));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text
-        }
-
-        .metric-label {
-            font-size: .75rem;
-            color: var(--text2);
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-top: 4px
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 36px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            color: var(--text2);
-            font-size: .7rem;
-            letter-spacing: 3px;
-            animation: bobble 2.5s infinite
-        }
-
-        @keyframes bobble {
-
-            0%,
-            100% {
-                transform: translateX(-50%) translateY(0)
-            }
-
-            50% {
-                transform: translateX(-50%) translateY(8px)
-            }
-        }
-
-        .scroll-bar {
-            width: 2px;
-            height: 28px;
-            background: linear-gradient(to bottom, var(--primary), transparent);
-            border-radius: 2px
-        }
-
-        /* ===== SECTIONS ===== */
-        section {
-            padding: 100px 6%;
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative
-        }
-
-        .section-header {
-            margin-bottom: 60px
-        }
-
-        .section-tag {
-            display: inline-block;
-            font-size: .75rem;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-weight: 600;
-            margin-bottom: 12px
-        }
-
-        .section-title {
-            font-family: 'Sora', sans-serif;
-            font-size: 2.6rem;
-            font-weight: 800;
-            margin-bottom: 12px;
-            background: linear-gradient(90deg, #fff, var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text
-        }
-
-        .section-desc {
-            color: var(--text2);
-            font-size: .95rem;
-            max-width: 480px;
-            line-height: 1.7
-        }
-
-        /* ===== ABOUT ===== */
-        .about-layout {
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 60px;
-            align-items: center
-        }
-
-        .about-card {
-            background: linear-gradient(135deg, rgba(99, 102, 241, .05), rgba(34, 211, 238, .03));
-            border: 1px solid var(--border);
-            border-radius: 28px;
-            padding: 40px;
-            backdrop-filter: blur(20px);
-            transition: all .5s cubic-bezier(.4, 0, .2, 1)
-        }
-
-        .about-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 24px 64px rgba(99, 102, 241, .12);
-            border-color: var(--primary)
-        }
-
-        .info-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 22px
-        }
-
-        .info-item {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 12px 16px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, .02);
-            transition: background .3s
-        }
-
-        .info-item:hover {
-            background: rgba(99, 102, 241, .08)
-        }
-
-        .info-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            flex-shrink: 0;
-            background: linear-gradient(135deg, var(--primary2), var(--electric))
-        }
-
-        .info-label {
-            font-size: .7rem;
-            color: var(--text2);
-            text-transform: uppercase;
-            letter-spacing: 1.5px
-        }
-
-        .info-value {
-            font-size: .95rem;
-            font-weight: 600;
-            color: #fff
-        }
-
-        .about-visual {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center
-        }
-
-        .avatar-hex {
-            width: 260px;
-            height: 260px;
-            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-            background: linear-gradient(135deg, var(--primary2), var(--cyan));
-            padding: 4px;
-            animation: morph 8s ease-in-out infinite
-        }
-
-        @keyframes morph {
-
-            0%,
-            100% {
-                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%
-            }
-
-            25% {
-                border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%
-            }
-
-            50% {
-                border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%
-            }
-
-            75% {
-                border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%
-            }
-        }
-
-        .avatar-inner {
-            width: 100%;
-            height: 100%;
-            border-radius: inherit;
-            background: var(--bg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Sora', sans-serif;
-            font-size: 5rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, rgba(99, 102, 241, .15), rgba(34, 211, 238, .15));
-            color: #fff
-        }
-
-        .float-tag {
-            position: absolute;
-            padding: 10px 18px;
-            border-radius: 16px;
-            background: rgba(10, 14, 26, .8);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
-            font-size: .8rem;
-            font-weight: 600;
-            color: #fff;
-            white-space: nowrap
-        }
-
-        .ft1 {
-            top: 5%;
-            right: -10%;
-            animation: floatTag 4s ease-in-out infinite
-        }
-
-        .ft2 {
-            bottom: 15%;
-            left: -5%;
-            animation: floatTag 5s ease-in-out infinite .5s
-        }
-
-        .ft3 {
-            top: 55%;
-            right: -15%;
-            animation: floatTag 4.5s ease-in-out infinite 1s
-        }
-
-        @keyframes floatTag {
-
-            0%,
-            100% {
-                transform: translateY(0)
-            }
-
-            50% {
-                transform: translateY(-14px)
-            }
-        }
-
-        /* ===== JOURNEY ===== */
-        .journey-track {
-            position: relative;
-            padding-left: 44px
-        }
-
-        .journey-track::before {
-            content: '';
-            position: absolute;
-            left: 16px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: linear-gradient(180deg, var(--primary), var(--cyan), var(--emerald), var(--amber))
-        }
-
-        .journey-node {
-            position: relative;
-            margin-bottom: 48px;
-            padding-left: 32px
-        }
-
-        .journey-dot {
-            position: absolute;
-            left: -36px;
-            top: 10px;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: var(--primary);
-            border: 3px solid var(--bg);
-            box-shadow: 0 0 20px var(--glow);
-            z-index: 2
-        }
-
-        .journey-year {
-            font-size: .82rem;
-            color: var(--cyan);
-            font-weight: 600;
-            margin-bottom: 8px;
-            letter-spacing: 1px
-        }
-
-        .journey-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 28px;
-            backdrop-filter: blur(16px);
-            transition: all .4s cubic-bezier(.4, 0, .2, 1)
-        }
-
-        .journey-card:hover {
-            transform: translateX(8px);
-            border-color: var(--primary);
-            box-shadow: 0 16px 48px rgba(99, 102, 241, .1)
-        }
-
-        .journey-school {
-            font-family: 'Sora', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 4px
-        }
-
-        .journey-detail {
-            font-size: .85rem;
-            color: var(--text2);
-            margin-bottom: 10px
-        }
-
-        .journey-highlight {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 16px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, rgba(251, 191, 36, .1), rgba(251, 113, 133, .1));
-            border: 1px solid rgba(251, 191, 36, .2);
-            font-size: .85rem;
-            color: var(--amber);
-            font-weight: 600
-        }
-
-        /* ===== ACHIEVEMENTS ===== */
-        .achievement-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px
-        }
-
-        .achievement-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 30px;
-            backdrop-filter: blur(20px);
-            transition: all .4s cubic-bezier(.4, 0, .2, 1);
-            cursor: pointer;
-            position: relative;
-            overflow: hidden
-        }
-
-        .achievement-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--cyan), var(--emerald));
-            transform: scaleX(0);
-            transition: transform .5s;
-            transform-origin: left
-        }
-
-        .achievement-card:hover::after {
-            transform: scaleX(1)
-        }
-
-        .achievement-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 24px 64px rgba(99, 102, 241, .12);
-            border-color: var(--primary)
-        }
-
-        .ach-badge {
-            width: 52px;
-            height: 52px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 18px
-        }
-
-        .ach-badge.academic {
-            background: linear-gradient(135deg, rgba(99, 102, 241, .2), rgba(99, 102, 241, .08))
-        }
-
-        .ach-badge.sports {
-            background: linear-gradient(135deg, rgba(34, 211, 153, .2), rgba(34, 211, 153, .08))
-        }
-
-        .ach-badge.cultural {
-            background: linear-gradient(135deg, rgba(251, 191, 36, .2), rgba(251, 191, 36, .08))
-        }
-
-        .ach-badge.special {
-            background: linear-gradient(135deg, rgba(251, 113, 133, .2), rgba(251, 113, 133, .08))
-        }
-
-        .ach-title {
-            font-family: 'Sora', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 8px
-        }
-
-        .ach-school {
-            font-size: .82rem;
-            color: var(--cyan);
-            margin-bottom: 6px;
-            font-weight: 500
-        }
-
-        .ach-desc {
-            font-size: .82rem;
-            color: var(--text2);
-            line-height: 1.6
-        }
-
-        .ach-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px solid var(--border)
-        }
-
-        .ach-class,
-        .ach-year {
-            font-size: .78rem;
-            color: var(--text2)
-        }
-
-        .ach-hint {
-            font-size: .7rem;
-            color: var(--primary);
-            opacity: .6;
-            margin-top: 10px;
-            text-align: center
-        }
-
-        /* ===== SKILLS ===== */
-        .skills-showcase {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px
-        }
-
-        .skill-tile {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 28px;
-            text-align: center;
-            transition: all .4s;
-            backdrop-filter: blur(16px);
-            position: relative;
-            overflow: hidden
-        }
-
-        .skill-tile:hover {
-            transform: translateY(-8px) scale(1.04);
-            border-color: var(--primary);
-            box-shadow: 0 16px 48px rgba(99, 102, 241, .12)
-        }
-
-        .skill-tile::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 20px;
-            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, .1), transparent 60%);
-            opacity: 0;
-            transition: opacity .4s
-        }
-
-        .skill-tile:hover::before {
-            opacity: 1
-        }
-
-        .skill-icon {
-            font-size: 2.4rem;
-            margin-bottom: 14px;
-            display: block
-        }
-
-        .skill-title {
-            font-family: 'Sora', sans-serif;
-            font-size: .95rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 8px
-        }
-
-        .skill-bar {
-            height: 4px;
-            background: rgba(255, 255, 255, .06);
-            border-radius: 4px;
-            overflow: hidden;
-            margin-top: 8px
-        }
-
-        .skill-progress {
-            height: 100%;
-            border-radius: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--cyan));
-            transition: width 1.5s ease
-        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --bg:#faf8f5;
+            --bg2:#fff;
+            --surface:#f3efe8;
+            --surface2:#ebe5da;
+            --text:#1a1a1a;
+            --text2:#6b6560;
+            --accent:#e85d26;
+            --accent2:#d94f1a;
+            --warm:#f4a261;
+            --coral:#e76f51;
+            --sage:#588157;
+            --sky:#4895ef;
+            --plum:#7209b7;
+            --border:rgba(0,0,0,.08);
+            --shadow:0 2px 20px rgba(0,0,0,.06);
+            --shadow-lg:0 12px 40px rgba(0,0,0,.1);
+            --radius:20px;
+            --radius-sm:12px
+        }
+        html{scroll-behavior:smooth}
+        body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+        ::selection{background:var(--accent);color:#fff}
+        ::-webkit-scrollbar{width:8px}
+        ::-webkit-scrollbar-track{background:var(--bg)}
+        ::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:8px}
+        ::-webkit-scrollbar-thumb:hover{background:var(--text2)}
+
+        /* ===== TOP BAR ===== */
+        .topbar{
+            position:fixed;top:0;left:0;right:0;z-index:100;
+            padding:16px 5%;
+            display:flex;justify-content:space-between;align-items:center;
+            background:rgba(250,248,245,.85);
+            backdrop-filter:blur(20px);
+            border-bottom:1px solid var(--border)
+        }
+        .topbar-brand{
+            font-family:'Playfair Display',serif;
+            font-size:1.5rem;font-weight:900;color:var(--accent)
+        }
+        .topbar-nav{display:flex;gap:8px;list-style:none}
+        .topbar-nav a{
+            color:var(--text2);text-decoration:none;font-size:.85rem;
+            font-weight:600;padding:8px 16px;border-radius:100px;
+            transition:all .3s
+        }
+        .topbar-nav a:hover{background:var(--text);color:#fff}
+
+        /* ===== HERO — split layout ===== */
+        .hero{
+            min-height:100vh;display:grid;
+            grid-template-columns:1fr 1fr;
+            padding:100px 5% 60px;gap:60px;
+            align-items:center
+        }
+        .hero-left{max-width:560px}
+        .hero-eyebrow{
+            display:inline-flex;align-items:center;gap:8px;
+            background:var(--surface);border-radius:100px;
+            padding:6px 18px 6px 8px;font-size:.8rem;
+            font-weight:600;color:var(--text2);margin-bottom:24px
+        }
+        .hero-eyebrow .dot{
+            width:10px;height:10px;border-radius:50%;
+            background:var(--sage);animation:blink 2s infinite
+        }
+        @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+        .hero-name{
+            font-family:'Playfair Display',serif;
+            font-size:clamp(3rem,7vw,5.5rem);
+            font-weight:900;line-height:1.05;
+            color:var(--text);margin-bottom:20px
+        }
+        .hero-name span{
+            color:var(--accent);
+            text-decoration:underline;
+            text-decoration-color:var(--warm);
+            text-underline-offset:8px;
+            text-decoration-thickness:4px
+        }
+        .hero-desc{
+            font-size:1.1rem;color:var(--text2);
+            line-height:1.8;margin-bottom:36px;max-width:440px
+        }
+        .hero-tags{display:flex;gap:10px;flex-wrap:wrap}
+        .tag{
+            padding:8px 18px;border-radius:100px;
+            font-size:.82rem;font-weight:600;
+            border:1.5px solid var(--border);
+            color:var(--text);background:var(--bg2);
+            transition:all .3s
+        }
+        .tag:hover{background:var(--text);color:#fff;border-color:var(--text)}
+        .tag.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+        /* Hero right — bento grid */
+        .hero-bento{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            grid-template-rows:auto auto auto;
+            gap:16px
+        }
+        .bento-card{
+            background:var(--bg2);border-radius:var(--radius);
+            padding:28px;border:1px solid var(--border);
+            transition:all .4s;position:relative;overflow:hidden
+        }
+        .bento-card:hover{
+            transform:translateY(-4px);
+            box-shadow:var(--shadow-lg)
+        }
+        .bento-card.span-2{grid-column:span 2}
+        .bento-num{
+            font-family:'Playfair Display',serif;
+            font-size:2.8rem;font-weight:900;
+            color:var(--accent);line-height:1
+        }
+        .bento-label{
+            font-size:.78rem;color:var(--text2);
+            text-transform:uppercase;letter-spacing:1.5px;
+            font-weight:600;margin-top:6px
+        }
+        .bento-emoji{font-size:2.2rem;margin-bottom:10px;display:block}
+        .bento-text{font-size:.9rem;color:var(--text);font-weight:600}
+        .bento-card.avatar-card{
+            background:linear-gradient(135deg,#fce4d6,#fdebd3);
+            display:flex;align-items:center;justify-content:center;
+            min-height:160px
+        }
+        .avatar-letter{
+            font-family:'Playfair Display',serif;
+            font-size:6rem;font-weight:900;
+            color:var(--accent);opacity:.9
+        }
+
+        /* ===== SECTION SHARED ===== */
+        .section{padding:100px 5%;max-width:1200px;margin:0 auto}
+        .section-label{
+            display:inline-block;
+            font-size:.7rem;font-weight:700;
+            text-transform:uppercase;letter-spacing:3px;
+            color:var(--accent);
+            padding:6px 16px;border-radius:100px;
+            background:rgba(232,93,38,.08);
+            margin-bottom:16px
+        }
+        .section-heading{
+            font-family:'Playfair Display',serif;
+            font-size:clamp(2rem,4vw,3rem);
+            font-weight:900;line-height:1.15;
+            margin-bottom:16px;color:var(--text)
+        }
+        .section-sub{
+            font-size:1rem;color:var(--text2);
+            max-width:480px;line-height:1.7;margin-bottom:48px
+        }
+
+        /* ===== ABOUT — horizontal cards ===== */
+        .about-row{
+            display:grid;grid-template-columns:repeat(3,1fr);
+            gap:20px
+        }
+        .about-tile{
+            background:var(--bg2);border:1px solid var(--border);
+            border-radius:var(--radius);padding:32px;
+            transition:all .4s;position:relative
+        }
+        .about-tile:hover{
+            transform:translateY(-6px);
+            box-shadow:var(--shadow-lg)
+        }
+        .about-tile-icon{
+            width:52px;height:52px;border-radius:var(--radius-sm);
+            display:flex;align-items:center;justify-content:center;
+            font-size:1.5rem;margin-bottom:16px
+        }
+        .about-tile-icon.i1{background:#fce4d6}
+        .about-tile-icon.i2{background:#d4edda}
+        .about-tile-icon.i3{background:#dbeafe}
+        .about-tile-icon.i4{background:#fce4ec}
+        .about-tile-icon.i5{background:#e8daef}
+        .about-tile-title{
+            font-size:.72rem;color:var(--text2);
+            text-transform:uppercase;letter-spacing:1.5px;
+            font-weight:600;margin-bottom:4px
+        }
+        .about-tile-value{
+            font-size:1.05rem;font-weight:700;color:var(--text)
+        }
+
+        /* ===== JOURNEY — horizontal timeline ===== */
+        .timeline-scroll{
+            display:flex;gap:24px;overflow-x:auto;
+            padding:20px 0 30px;
+            scroll-snap-type:x mandatory;
+            -webkit-overflow-scrolling:touch
+        }
+        .timeline-scroll::-webkit-scrollbar{height:4px}
+        .timeline-scroll::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+        .tl-card{
+            flex:0 0 320px;scroll-snap-align:start;
+            background:var(--bg2);border:1px solid var(--border);
+            border-radius:var(--radius);padding:28px;
+            position:relative;transition:all .4s
+        }
+        .tl-card:hover{
+            transform:translateY(-6px);
+            box-shadow:var(--shadow-lg)
+        }
+        .tl-card::before{
+            content:'';position:absolute;top:0;left:0;right:0;
+            height:4px;border-radius:var(--radius) var(--radius) 0 0
+        }
+        .tl-card:nth-child(1)::before{background:var(--accent)}
+        .tl-card:nth-child(2)::before{background:var(--warm)}
+        .tl-card:nth-child(3)::before{background:var(--sage)}
+        .tl-card:nth-child(4)::before{background:var(--sky)}
+        .tl-card:nth-child(5)::before{background:var(--plum)}
+        .tl-year{
+            display:inline-block;padding:4px 14px;border-radius:100px;
+            background:var(--surface);font-size:.78rem;font-weight:700;
+            color:var(--accent);margin-bottom:14px
+        }
+        .tl-school{
+            font-family:'Playfair Display',serif;
+            font-size:1.1rem;font-weight:800;
+            color:var(--text);margin-bottom:6px
+        }
+        .tl-detail{font-size:.85rem;color:var(--text2);margin-bottom:12px}
+        .tl-badge{
+            display:inline-flex;align-items:center;gap:6px;
+            padding:6px 14px;border-radius:100px;
+            font-size:.8rem;font-weight:600;
+            background:rgba(232,93,38,.06);
+            color:var(--accent);border:1px solid rgba(232,93,38,.15)
+        }
+
+        /* ===== ACHIEVEMENTS — masonry-style ===== */
+        .ach-masonry{
+            columns:3;column-gap:20px
+        }
+        .ach-item{
+            break-inside:avoid;margin-bottom:20px;
+            background:var(--bg2);border:1px solid var(--border);
+            border-radius:var(--radius);padding:28px;
+            transition:all .4s;cursor:pointer;position:relative
+        }
+        .ach-item:hover{
+            transform:translateY(-4px) scale(1.01);
+            box-shadow:var(--shadow-lg)
+        }
+        .ach-item::after{
+            content:'👆 View';position:absolute;
+            bottom:12px;right:16px;font-size:.7rem;
+            color:var(--text2);opacity:0;transition:opacity .3s
+        }
+        .ach-item:hover::after{opacity:.7}
+
+        .ach-emoji{
+            width:48px;height:48px;border-radius:var(--radius-sm);
+            display:flex;align-items:center;justify-content:center;
+            font-size:1.4rem;margin-bottom:14px
+        }
+        .ach-emoji.t1{background:#fce4d6}
+        .ach-emoji.t2{background:#d4edda}
+        .ach-emoji.t3{background:#dbeafe}
+        .ach-emoji.t4{background:#fce4ec}
+        .ach-emoji.t5{background:#e8daef}
+        .ach-emoji.t6{background:#fff3cd}
+
+        .ach-name{
+            font-family:'Playfair Display',serif;
+            font-size:1.05rem;font-weight:800;
+            color:var(--text);margin-bottom:6px
+        }
+        .ach-from{font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:6px}
+        .ach-info{font-size:.82rem;color:var(--text2);line-height:1.6}
+        .ach-meta{
+            display:flex;justify-content:space-between;
+            margin-top:14px;padding-top:12px;
+            border-top:1px solid var(--border);
+            font-size:.75rem;color:var(--text2)
+        }
+
+        /* ===== SKILLS — circular progress ===== */
+        .skills-flex{
+            display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+            gap:20px
+        }
+        .skill-circle-card{
+            background:var(--bg2);border:1px solid var(--border);
+            border-radius:var(--radius);padding:28px;
+            text-align:center;transition:all .4s
+        }
+        .skill-circle-card:hover{
+            transform:translateY(-6px);
+            box-shadow:var(--shadow-lg)
+        }
+        .skill-ring{
+            width:80px;height:80px;margin:0 auto 14px;
+            position:relative
+        }
+        .skill-ring svg{width:80px;height:80px;transform:rotate(-90deg)}
+        .skill-ring circle{
+            fill:none;stroke-width:6;stroke-linecap:round
+        }
+        .skill-ring .bg{stroke:var(--surface)}
+        .skill-ring .fg{
+            stroke:var(--accent);
+            stroke-dasharray:220;
+            transition:stroke-dashoffset 1.5s ease
+        }
+        .skill-pct{
+            position:absolute;top:50%;left:50%;
+            transform:translate(-50%,-50%);
+            font-size:.9rem;font-weight:800;color:var(--text)
+        }
+        .skill-label{font-size:.88rem;font-weight:700;color:var(--text)}
 
         /* ===== LIGHTBOX ===== */
-        .lightbox-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            background: rgba(10, 14, 26, .92);
-            backdrop-filter: blur(16px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity .4s ease
+        .modal-overlay{
+            position:fixed;inset:0;z-index:1000;
+            background:rgba(26,26,26,.85);
+            backdrop-filter:blur(12px);
+            display:flex;align-items:center;justify-content:center;
+            flex-direction:column;
+            opacity:0;pointer-events:none;transition:opacity .35s
         }
-
-        .lightbox-overlay.active {
-            opacity: 1;
-            pointer-events: auto
+        .modal-overlay.open{opacity:1;pointer-events:auto}
+        .modal-x{
+            position:absolute;top:24px;right:28px;
+            width:48px;height:48px;border-radius:50%;
+            background:rgba(255,255,255,.12);
+            color:#fff;font-size:1.2rem;
+            display:flex;align-items:center;justify-content:center;
+            cursor:pointer;transition:all .3s;border:none
         }
-
-        .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 24px;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, .08);
-            border: 1px solid rgba(255, 255, 255, .15);
-            color: #fff;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all .3s;
-            backdrop-filter: blur(10px)
+        .modal-x:hover{background:var(--coral);transform:rotate(90deg)}
+        .modal-img{
+            max-width:88vw;max-height:82vh;
+            border-radius:var(--radius);
+            box-shadow:0 24px 80px rgba(0,0,0,.5);
+            transform:scale(.92);transition:transform .35s ease
         }
-
-        .lightbox-close:hover {
-            background: rgba(251, 113, 133, .3);
-            border-color: var(--rose);
-            transform: rotate(90deg)
-        }
-
-        .lightbox-img {
-            max-width: 90vw;
-            max-height: 85vh;
-            border-radius: 16px;
-            box-shadow: 0 32px 80px rgba(0, 0, 0, .6);
-            transform: scale(.9);
-            transition: transform .4s cubic-bezier(.4, 0, .2, 1)
-        }
-
-        .lightbox-overlay.active .lightbox-img {
-            transform: scale(1)
-        }
-
-        .lightbox-hint {
-            position: absolute;
-            bottom: 20px;
-            color: var(--text2);
-            font-size: .75rem;
-            letter-spacing: 2px;
-            text-transform: uppercase
+        .modal-overlay.open .modal-img{transform:scale(1)}
+        .modal-hint{
+            color:rgba(255,255,255,.5);font-size:.72rem;
+            margin-top:16px;letter-spacing:2px;text-transform:uppercase
         }
 
         /* ===== FOOTER ===== */
-        footer {
-            text-align: center;
-            padding: 60px 6%;
-            border-top: 1px solid var(--border)
+        footer{
+            text-align:center;padding:60px 5%;
+            border-top:1px solid var(--border);
+            background:var(--surface)
         }
+        footer p{color:var(--text2);font-size:.85rem}
+        .footer-accent{color:var(--accent);font-weight:700}
 
-        footer p {
-            color: var(--text2);
-            font-size: .85rem
+        /* ===== MARQUEE ===== */
+        .marquee-strip{
+            padding:20px 0;overflow:hidden;
+            background:var(--text);color:#fff;
+            font-family:'Playfair Display',serif;
+            font-size:1.4rem;font-weight:800;
+            white-space:nowrap;margin:0
         }
-
-        .footer-name {
-            background: linear-gradient(90deg, var(--primary), var(--cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 700
+        .marquee-inner{
+            display:inline-block;
+            animation:marquee 20s linear infinite
         }
-
-        /* ===== AMBIENT ===== */
-        .ambient-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(100px);
-            pointer-events: none;
-            z-index: -1
+        @keyframes marquee{
+            0%{transform:translateX(0)}
+            100%{transform:translateX(-50%)}
         }
-
-        .ao1 {
-            width: 450px;
-            height: 450px;
-            background: rgba(99, 102, 241, .06);
-            top: 5%;
-            left: -8%
-        }
-
-        .ao2 {
-            width: 380px;
-            height: 380px;
-            background: rgba(34, 211, 238, .04);
-            bottom: 15%;
-            right: -5%
-        }
-
-        .ao3 {
-            width: 320px;
-            height: 320px;
-            background: rgba(167, 139, 250, .04);
-            top: 45%;
-            left: 35%
+        .marquee-inner span{
+            padding:0 40px;color:rgba(255,255,255,.4)
         }
 
         /* ===== RESPONSIVE ===== */
-        @media (max-width: 768px) {
-            .about-layout {
-                grid-template-columns: 1fr;
-                gap: 40px
-            }
-
-            .hero-metrics {
-                gap: 28px
-            }
-
-            .nav-links {
-                display: none
-            }
-
-            .achievement-grid {
-                grid-template-columns: 1fr
-            }
-
-            section {
-                padding: 60px 5%
-            }
-
-            .float-tag {
-                display: none
-            }
+        @media(max-width:900px){
+            .hero{grid-template-columns:1fr;padding-top:100px}
+            .hero-bento{grid-template-columns:1fr 1fr}
+            .about-row{grid-template-columns:1fr 1fr}
+            .ach-masonry{columns:2}
+        }
+        @media(max-width:600px){
+            .topbar-nav{display:none}
+            .hero-bento{grid-template-columns:1fr}
+            .bento-card.span-2{grid-column:span 1}
+            .about-row{grid-template-columns:1fr}
+            .ach-masonry{columns:1}
+            .section{padding:60px 5%}
         }
     </style>
 </head>
-
 <body>
 
-    <div class="ambient-orb ao1"></div>
-    <div class="ambient-orb ao2"></div>
-    <div class="ambient-orb ao3"></div>
-
-    <nav>
-        <div class="nav-logo">DK.</div>
-        <ul class="nav-links">
+    <!-- Top Bar -->
+    <div class="topbar">
+        <div class="topbar-brand">Devansh.</div>
+        <ul class="topbar-nav">
             <li><a href="#about">About</a></li>
             <li><a href="#journey">Journey</a></li>
             <li><a href="#achievements">Achievements</a></li>
             <li><a href="#skills">Skills</a></li>
         </ul>
-    </nav>
+    </div>
 
+    <!-- Hero — Split Layout -->
     <section class="hero">
-        <div class="hero-mesh"></div>
-        <div class="grid-lines"></div>
-        <div class="hero-content" data-aos="zoom-in" data-aos-duration="1200">
-            <div class="hero-chip">Student Portfolio</div>
-            <h1 class="hero-name">Devansh<br>Kharwar</h1>
-            <p class="hero-tagline">A passionate and ambitious student from Varanasi dedicated to academic excellence,
-                sports prowess, and creative expression.</p>
-            <div class="hero-metrics">
-                <div class="metric">
-                    <div class="metric-value">9+</div>
-                    <div class="metric-label">Awards</div>
-                </div>
-                <div class="metric">
-                    <div class="metric-value">3</div>
-                    <div class="metric-label">Schools</div>
-                </div>
-                <div class="metric">
-                    <div class="metric-value">IX</div>
-                    <div class="metric-label">Current Class</div>
-                </div>
+        <div class="hero-left">
+            <div class="hero-eyebrow"><span class="dot"></span> Student Portfolio</div>
+            <h1 class="hero-name">Hi, I'm<br><span>Devansh</span><br>Kharwar</h1>
+            <p class="hero-desc">A passionate student from Varanasi excelling across academics, athletics, and the creative arts. Currently in Class IX at Sunbeam Suncity.</p>
+            <div class="hero-tags">
+                <div class="tag active">🏆 9+ Awards</div>
+                <div class="tag">🏫 3 Schools</div>
+                <div class="tag">🎨 Artist</div>
+                <div class="tag">🏃 Athlete</div>
             </div>
         </div>
-        <div class="scroll-indicator">SCROLL<div class="scroll-bar"></div>
-        </div>
-    </section>
-
-    <section id="about">
-        <div class="section-header" data-aos="fade-up">
-            <div class="section-tag">// About Me</div>
-            <h2 class="section-title">Who I Am</h2>
-            <p class="section-desc">A well-rounded student with a passion for learning, creativity, and sportsmanship.
-                Building a strong future, one achievement at a time.</p>
-        </div>
-        <div class="about-layout">
-            <div class="about-card" data-aos="fade-right" data-aos-duration="800">
-                <div class="info-grid">
-                    <div class="info-item">
-                        <div class="info-icon">👤</div>
-                        <div>
-                            <div class="info-label">Full Name</div>
-                            <div class="info-value">Devansh Kumar Kharwar</div>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-icon">🏫</div>
-                        <div>
-                            <div class="info-label">School</div>
-                            <div class="info-value">Sunbeam Suncity (School & Hostel)</div>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-icon">📚</div>
-                        <div>
-                            <div class="info-label">Current Class</div>
-                            <div class="info-value">Class IX, Section E</div>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-icon">📍</div>
-                        <div>
-                            <div class="info-label">City</div>
-                            <div class="info-value">Varanasi, Uttar Pradesh</div>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-icon">🎯</div>
-                        <div>
-                            <div class="info-label">Strengths</div>
-                            <div class="info-value">Academics, Sports, Arts & Creativity</div>
-                        </div>
-                    </div>
-                </div>
+        <div class="hero-bento">
+            <div class="bento-card avatar-card span-2">
+                <div class="avatar-letter">DK</div>
             </div>
-            <div class="about-visual" data-aos="fade-left" data-aos-duration="800">
-                <div class="avatar-hex">
-                    <div class="avatar-inner">D</div>
-                </div>
-                <div class="float-tag ft1">🏃 Athletic</div>
-                <div class="float-tag ft2">🎨 Creative</div>
-                <div class="float-tag ft3">⭐ Achiever</div>
+            <div class="bento-card">
+                <div class="bento-num">IX</div>
+                <div class="bento-label">Current Class</div>
+            </div>
+            <div class="bento-card">
+                <div class="bento-num">9+</div>
+                <div class="bento-label">Certificates</div>
+            </div>
+            <div class="bento-card">
+                <div class="bento-emoji">🏫</div>
+                <div class="bento-text">Sunbeam Suncity</div>
+                <div class="bento-label">School</div>
+            </div>
+            <div class="bento-card">
+                <div class="bento-emoji">📍</div>
+                <div class="bento-text">Varanasi, UP</div>
+                <div class="bento-label">City</div>
             </div>
         </div>
     </section>
 
-    <section id="journey">
-        <div class="section-header" data-aos="fade-up">
-            <div class="section-tag">// Academic Journey</div>
-            <h2 class="section-title">My Path</h2>
-            <p class="section-desc">From the first steps of learning to becoming a well-rounded achiever.</p>
+    <!-- Marquee Strip -->
+    <div class="marquee-strip">
+        <div class="marquee-inner">
+            Academics ✦ Sports ✦ Art & Painting ✦ Singing ✦ Relay Race ✦ Creativity ✦ Excellence ✦ Discipline ✦ Teamwork ✦ Leadership ✦
+            Academics ✦ Sports ✦ Art & Painting ✦ Singing ✦ Relay Race ✦ Creativity ✦ Excellence ✦ Discipline ✦ Teamwork ✦ Leadership ✦
         </div>
-        <div class="journey-track">
-            <div class="journey-node" data-aos="fade-up" data-aos-delay="0">
-                <div class="journey-dot"></div>
-                <div class="journey-year">2025 – 2026</div>
-                <div class="journey-card">
-                    <div class="journey-school">Sunbeam Suncity (School & Hostel)</div>
-                    <div class="journey-detail">Class IX, Section E — Varanasi</div>
-                    <div class="journey-highlight">🏆 Most Aware Child Award</div>
-                </div>
+    </div>
+
+    <!-- About -->
+    <div class="section" id="about">
+        <div class="section-label">About</div>
+        <h2 class="section-heading">A little about me</h2>
+        <p class="section-sub">Dedicated to learning, competing, and creating — building a strong future one milestone at a time.</p>
+        <div class="about-row">
+            <div class="about-tile">
+                <div class="about-tile-icon i1">👤</div>
+                <div class="about-tile-title">Full Name</div>
+                <div class="about-tile-value">Devansh Kumar Kharwar</div>
             </div>
-            <div class="journey-node" data-aos="fade-up" data-aos-delay="100">
-                <div class="journey-dot"></div>
-                <div class="journey-year">2024 – 2025</div>
-                <div class="journey-card">
-                    <div class="journey-school">Sunbeam Suncity (School & Hostel)</div>
-                    <div class="journey-detail">Class VIII, Section C — Varanasi</div>
-                    <div class="journey-highlight">💻 Best Online Etiquettes Award</div>
-                </div>
+            <div class="about-tile">
+                <div class="about-tile-icon i2">🏫</div>
+                <div class="about-tile-title">School</div>
+                <div class="about-tile-value">Sunbeam Suncity (School & Hostel)</div>
             </div>
-            <div class="journey-node" data-aos="fade-up" data-aos-delay="200">
-                <div class="journey-dot"></div>
-                <div class="journey-year">2022 – 2023</div>
-                <div class="journey-card">
-                    <div class="journey-school">Muni Public School / Dalimss Sunbeam</div>
-                    <div class="journey-detail">Class VI – VII — Varanasi</div>
-                    <div class="journey-highlight">🎨 Manifest Art Festival + 2nd Rank + Relay Race 1st</div>
-                </div>
+            <div class="about-tile">
+                <div class="about-tile-icon i3">📚</div>
+                <div class="about-tile-title">Class</div>
+                <div class="about-tile-value">Class IX, Section E</div>
             </div>
-            <div class="journey-node" data-aos="fade-up" data-aos-delay="300">
-                <div class="journey-dot"></div>
-                <div class="journey-year">2022</div>
-                <div class="journey-card">
-                    <div class="journey-school">Prof. Harihar Nath Tripathi Foundation</div>
-                    <div class="journey-detail">Distinguished Student Award</div>
-                    <div class="journey-highlight">🌟 Excellence in Education & Social Service</div>
-                </div>
+            <div class="about-tile">
+                <div class="about-tile-icon i4">📍</div>
+                <div class="about-tile-title">City</div>
+                <div class="about-tile-value">Varanasi, Uttar Pradesh</div>
             </div>
-            <div class="journey-node" data-aos="fade-up" data-aos-delay="400">
-                <div class="journey-dot"></div>
-                <div class="journey-year">2018 – 2019</div>
-                <div class="journey-card">
-                    <div class="journey-school">Muni Public School</div>
-                    <div class="journey-detail">Class I – II — Varanasi (Awaleshpur Campus)</div>
-                    <div class="journey-highlight">🎭 Most Creative + Best Participation + Kashi Gano Pratiyogita III
-                    </div>
-                </div>
+            <div class="about-tile">
+                <div class="about-tile-icon i5">🎯</div>
+                <div class="about-tile-title">Strengths</div>
+                <div class="about-tile-value">Academics, Sports, Art & Creativity</div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section id="achievements">
-        <div class="section-header" data-aos="fade-up">
-            <div class="section-tag">// Achievements</div>
-            <h2 class="section-title">Awards & Certificates</h2>
-            <p class="section-desc">Recognitions earned through hard work, dedication, and passion.</p>
+    <!-- Journey — Horizontal Scroll -->
+    <div class="section" id="journey">
+        <div class="section-label">Journey</div>
+        <h2 class="section-heading">My academic path</h2>
+        <p class="section-sub">Swipe through the milestones that shaped who I am today.</p>
+        <div class="timeline-scroll">
+            <div class="tl-card">
+                <div class="tl-year">2025 – 2026</div>
+                <div class="tl-school">Sunbeam Suncity</div>
+                <div class="tl-detail">Class IX, Section E — Varanasi</div>
+                <div class="tl-badge">🏆 Most Aware Child Award</div>
+            </div>
+            <div class="tl-card">
+                <div class="tl-year">2024 – 2025</div>
+                <div class="tl-school">Sunbeam Suncity</div>
+                <div class="tl-detail">Class VIII, Section C — Varanasi</div>
+                <div class="tl-badge">💻 Best Online Etiquettes</div>
+            </div>
+            <div class="tl-card">
+                <div class="tl-year">2022 – 2023</div>
+                <div class="tl-school">Muni Public / Dalimss Sunbeam</div>
+                <div class="tl-detail">Class VI – VII — Varanasi</div>
+                <div class="tl-badge">🎨 Manifest Art + Relay Race 1st</div>
+            </div>
+            <div class="tl-card">
+                <div class="tl-year">2022</div>
+                <div class="tl-school">HN Tripathi Foundation</div>
+                <div class="tl-detail">Distinguished Student Award</div>
+                <div class="tl-badge">🌟 Education & Social Service</div>
+            </div>
+            <div class="tl-card">
+                <div class="tl-year">2018 – 2019</div>
+                <div class="tl-school">Muni Public School</div>
+                <div class="tl-detail">Class I – II — Awaleshpur Campus</div>
+                <div class="tl-badge">🎭 Most Creative + Best Participation</div>
+            </div>
         </div>
-        <div class="achievement-grid">
+    </div>
 
-            <!-- 1. Most Aware Child — Sunbeam, Class IX, 2026 -->
-            <div class="achievement-card" data-aos="fade-up" data-aos-delay="0"
-                data-cert="certs/03-most-aware-child.jpeg">
-                <div class="ach-badge academic">🧠</div>
-                <div class="ach-title">Most Aware Child</div>
-                <div class="ach-school">Sunbeam Suncity (School & Hostel)</div>
-                <div class="ach-desc">Recognized for being the most aware and attentive student in Class IX.</div>
-                <div class="ach-footer"><span class="ach-class">Class IX, Section E</span><span
-                        class="ach-year">2026</span></div>
-                <div class="ach-hint">👆 Click to view certificate</div>
+    <!-- Achievements — Masonry Grid -->
+    <div class="section" id="achievements">
+        <div class="section-label">Achievements</div>
+        <h2 class="section-heading">Awards & certificates</h2>
+        <p class="section-sub">Each card is clickable — tap to view the actual certificate.</p>
+        <div class="ach-masonry">
+
+            <div class="ach-item" data-cert="certs/03-most-aware-child.jpeg">
+                <div class="ach-emoji t1">🧠</div>
+                <div class="ach-name">Most Aware Child</div>
+                <div class="ach-from">Sunbeam Suncity (School & Hostel)</div>
+                <div class="ach-info">Recognized for being the most aware and attentive student in Class IX.</div>
+                <div class="ach-meta"><span>Class IX, Sec E</span><span>2026</span></div>
             </div>
 
-            <!-- 2. Best Online Etiquettes — Sunbeam, Class VIII, 2025 -->
-            <div class="achievement-card" data-aos="fade-up" data-aos-delay="50"
-                data-cert="certs/06-best-online-etiquettes.jpeg">
-                <div class="ach-badge academic">💻</div>
-                <div class="ach-title">Best Online Etiquettes</div>
-                <div class="ach-school">Sunbeam Suncity (School & Hostel)</div>
-                <div class="ach-desc">Awarded for exemplary online behavior and digital etiquette in virtual learning.
-                </div>
-                <div class="ach-footer"><span class="ach-class">Class VIII, Section C</span><span
-                        class="ach-year">2025</span></div>
-                <div class="ach-hint">👆 Click to view certificate</div>
+            <div class="ach-item" data-cert="certs/05-distinguished-student-award.jpeg">
+                <div class="ach-emoji t4">🌟</div>
+                <div class="ach-name">Distinguished Student Award</div>
+                <div class="ach-from">Prof. Harihar Nath Tripathi Foundation</div>
+                <div class="ach-info">Felicitated for excellence in Education and Social Service on Children's Day occasion at BHU.</div>
+                <div class="ach-meta"><span>Foundation Award</span><span>2022</span></div>
             </div>
 
-            <!-- 3. 2nd Rank — Muni Public, Class VII, 2022-23 -->
-            <div class="achievement-card" data-aos="fade-up" data-aos-delay="100"
-                data-cert="certs/08-2nd-rank-relay-race-1st.jpeg">
-                <div class="ach-badge academic">🥈</div>
-                <div class="ach-title">Secured 2nd Rank</div>
-                <div class="ach-school">Muni Public School</div>
-                <div class="ach-desc">Outstanding academic performance, securing 2nd position in class.</div>
-                <div class="ach-footer"><span class="ach-class">Class VII, Section A</span><span
-                        class="ach-year">2022–23</span></div>
-                <div class="ach-hint">👆 Click to view certificate</div>
+            <div class="ach-item" data-cert="certs/06-best-online-etiquettes.jpeg">
+                <div class="ach-emoji t3">💻</div>
+                <div class="ach-name">Best Online Etiquettes</div>
+                <div class="ach-from">Sunbeam Suncity (School & Hostel)</div>
+                <div class="ach-info">Awarded for exemplary online behavior and digital etiquette in virtual learning.</div>
+                <div class="ach-meta"><span>Class VIII, Sec C</span><span>2025</span></div>
             </div>
 
-            <!-- 4. Relay Race 1st Position — Muni Public, Class VI -->
-            <div class="achievement-card" data-aos="fade-up" data-aos-delay="150"
-                data-cert="certs/08-2nd-rank-relay-race-1st.jpeg">
-                <div class="ach-badge sports">🏃</div>
-                <div class="ach-title">Relay Race — 1st Position</div>
-                <div class="ach-school">Muni Public School</div>
-                <div class="ach-desc">Won first place in the Relay Race inter-class competition.</div>
-                <div class="ach-footer"><span class="ach-class">Class VI, Section A</span><span
-                        class="ach-year">2022</span></div>
-                <div class="ach-hint">👆 Click to view certificate</div>
+            <div class="ach-item" data-cert="certs/08-2nd-rank-relay-race-1st.jpeg">
+                <div class="ach-emoji t2">🥈</div>
+                <div class="ach-name">Secured 2nd Rank</div>
+                <div class="ach-from">Muni Public School</div>
+                <div class="ach-info">Outstanding academic performance — secured 2nd position in Class VII.</div>
+                <div class="ach-meta"><span>Class VII, Sec A</span><span>2022–23</span></div>
             </div>
 
-            <!-- 5. Manifest Art Festival — Dalimss Sunbeam, Class VI, 2022-23 -->
-            <div class="achievement-card" data-aos="fade-up" data-aos-delay="200"
-                data-cert="certs/09-manifest-art-festival.jpeg">
-                <div class="ach-badge cultural">🎨</div>
-                <div class="ach-title">Manifest Art Festival</div>
-                <div class="ach-school">Dalimss Sunbeam School, Varanasi</div>
-                <div class="ach-desc">Participation in painting at the 7th Surinderbala Inter School Art Festival —
-                    expressing creativity beautifully.</div>
-                <div class="ach-footer"><span class="ach-class">Class VI</span><span class="ach-year">2022–23</span>
-                </div>
-                <div class="ach-hint">👆 Click to view certificate</div>
+            <div class="ach-item" data-cert="certs/08-2nd-rank-relay-race-1st.jpeg">
+                <div class="ach-emoji t2">🏃</div>
+                <div class="ach-name">Relay Race — 1st Position</div>
+                <div class="ach-from">Muni Public School</div>
+                <div class="ach-info">Won first place in the Relay Race inter-class competition.</div>
+                <div class="ach-meta"><span>Class VI, Sec A</span><span>2022</span></div>
             </div>
 
-            <!-- 6. Distinguished Student Award 2022 -->
-            <div class="achievement-card" data-aos="fade-up" data-aos-delay="250"
-                data-cert="certs/05-distinguished-student-award.jpeg">
-                <div class="ach-badge special">🌟</div>
-                <div class="ach-title">Distinguished Student Award</div>
-                <div class="ach-school">Prof. Harihar Nath Tripathi Foundation</div>
-                <div class="ach-desc">Felicitated for excellence in Education and Social Service on the occasion of
-                    Children's Day.</div>
-                <div class="ach-footer"><span class="ach-class">Foundation Award</span><span
-                        class="ach-year">2022</span></div>
-                <div class="ach-hint">👆 Click to view certificate</div>
+            <div class="ach-item" data-cert="certs/09-manifest-art-festival.jpeg">
+                <div class="ach-emoji t6">🎨</div>
+                <div class="ach-name">Manifest Art Festival</div>
+                <div class="ach-from">Dalimss Sunbeam School</div>
+                <div class="ach-info">Participation in painting at the 7th Surinderbala Inter School Art Festival — expressed creativity beautifully.</div>
+                <div class="ach-meta"><span>Class VI</span><span>2022–23</span></div>
             </div>
 
-            <!-- 7. Children's Day Cultural Programme — BHU, 2019 -->
-            <div class="achievement-card" data-aos="fade-up" data-aos-delay="300"
-                data-cert="certs/04-childrens-day-bhu.jpeg">
-                <div class="ach-badge cultural">🎭</div>
-                <div class="ach-title">Children's Day Cultural Programme</div>
-                <div class="ach-school">Banaras Hindu University (BHU)</div>
-                <div class="ach-desc">Participated in the Inter School Cultural Programme at BHU's New Lecture Theatre
-                    Complex.</div>
-                <div class="ach-footer"><span class="ach-class">Participation</span><span class="ach-year">Nov
-                        2019</span></div>
-                <div class="ach-hint">👆 Click to view certificate</div>
+            <div class="ach-item" data-cert="certs/04-childrens-day-bhu.jpeg">
+                <div class="ach-emoji t5">🎭</div>
+                <div class="ach-name">Children's Day — BHU</div>
+                <div class="ach-from">Banaras Hindu University</div>
+                <div class="ach-info">Participated in Inter School Cultural Programme at BHU's New Lecture Theatre Complex.</div>
+                <div class="ach-meta"><span>Participation</span><span>Nov 2019</span></div>
             </div>
 
-            <!-- 8. Most Creative — Muni Public, Class II, 2018-19 -->
-            <div class="achievement-card" data-aos="fade-up" data-aos-delay="350"
-                data-cert="certs/02-most-creative.jpeg">
-                <div class="ach-badge cultural">✨</div>
-                <div class="ach-title">Most Creative — Excellent</div>
-                <div class="ach-school">Muni Public School</div>
-                <div class="ach-desc">Awarded "Excellent" for distinctive performance in the Most Creative category.
-                </div>
-                <div class="ach-footer"><span class="ach-class">Class II</span><span class="ach-year">2018–19</span>
-                </div>
-                <div class="ach-hint">👆 Click to view certificate</div>
+            <div class="ach-item" data-cert="certs/02-most-creative.jpeg">
+                <div class="ach-emoji t6">✨</div>
+                <div class="ach-name">Most Creative — Excellent</div>
+                <div class="ach-from">Muni Public School</div>
+                <div class="ach-info">Awarded "Excellent" for distinctive performance in the Most Creative category.</div>
+                <div class="ach-meta"><span>Class II</span><span>2018–19</span></div>
             </div>
 
-            <!-- 9. Annual Function Best Participation — Muni Public, Class II, 2019 -->
-            <div class="achievement-card" data-aos="fade-up" data-aos-delay="400"
-                data-cert="certs/07-annual-function-best-participation.jpeg">
-                <div class="ach-badge cultural">🎪</div>
-                <div class="ach-title">Annual Function — Best Participation</div>
-                <div class="ach-school">Muni Public School</div>
-                <div class="ach-desc">Best participation award in the Annual Function of 2019.</div>
-                <div class="ach-footer"><span class="ach-class">Class II</span><span class="ach-year">Feb 2019</span>
-                </div>
-                <div class="ach-hint">👆 Click to view certificate</div>
+            <div class="ach-item" data-cert="certs/07-annual-function-best-participation.jpeg">
+                <div class="ach-emoji t1">🎪</div>
+                <div class="ach-name">Annual Function — Best Participation</div>
+                <div class="ach-from">Muni Public School</div>
+                <div class="ach-info">Best participation award in the Annual Function 2019.</div>
+                <div class="ach-meta"><span>Class II</span><span>Feb 2019</span></div>
             </div>
 
-            <!-- 10. Kashi Gano Pratiyogita — Muni Public, Class I, 2019 -->
-            <div class="achievement-card" data-aos="fade-up" data-aos-delay="450"
-                data-cert="certs/01-kashi-gano-pratiyogita.jpeg">
-                <div class="ach-badge sports">🎤</div>
-                <div class="ach-title">Kashi Gano Pratiyogita — III Position</div>
-                <div class="ach-school">Muni Public School</div>
-                <div class="ach-desc">Secured 3rd place in the Kashi Gano Pratiyogita singing competition.</div>
-                <div class="ach-footer"><span class="ach-class">Class I, Group B</span><span class="ach-year">Apr
-                        2019</span></div>
-                <div class="ach-hint">👆 Click to view certificate</div>
+            <div class="ach-item" data-cert="certs/01-kashi-gano-pratiyogita.jpeg">
+                <div class="ach-emoji t4">🎤</div>
+                <div class="ach-name">Kashi Gano Pratiyogita — III</div>
+                <div class="ach-from">Muni Public School</div>
+                <div class="ach-info">Secured 3rd place in the Kashi Gano Pratiyogita singing competition.</div>
+                <div class="ach-meta"><span>Class I, Group B</span><span>Apr 2019</span></div>
             </div>
 
         </div>
-    </section>
+    </div>
 
-    <section id="skills">
-        <div class="section-header" data-aos="fade-up">
-            <div class="section-tag">// Skills & Interests</div>
-            <h2 class="section-title">What I Excel At</h2>
-            <p class="section-desc">Areas of strength built through years of practice and passion.</p>
+    <!-- Skills — Circular Progress -->
+    <div class="section" id="skills">
+        <div class="section-label">Skills</div>
+        <h2 class="section-heading">What I excel at</h2>
+        <p class="section-sub">Areas of strength built through practice and passion.</p>
+        <div class="skills-flex">
+            <div class="skill-circle-card">
+                <div class="skill-ring">
+                    <svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="35"/><circle class="fg" cx="40" cy="40" r="35" style="stroke-dashoffset:26.4;stroke:var(--accent)"/></svg>
+                    <div class="skill-pct">88%</div>
+                </div>
+                <div class="skill-label">Academics</div>
+            </div>
+            <div class="skill-circle-card">
+                <div class="skill-ring">
+                    <svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="35"/><circle class="fg" cx="40" cy="40" r="35" style="stroke-dashoffset:17.6;stroke:var(--sage)"/></svg>
+                    <div class="skill-pct">92%</div>
+                </div>
+                <div class="skill-label">Sports</div>
+            </div>
+            <div class="skill-circle-card">
+                <div class="skill-ring">
+                    <svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="35"/><circle class="fg" cx="40" cy="40" r="35" style="stroke-dashoffset:33;stroke:var(--warm)"/></svg>
+                    <div class="skill-pct">85%</div>
+                </div>
+                <div class="skill-label">Art & Painting</div>
+            </div>
+            <div class="skill-circle-card">
+                <div class="skill-ring">
+                    <svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="35"/><circle class="fg" cx="40" cy="40" r="35" style="stroke-dashoffset:39.6;stroke:var(--coral)"/></svg>
+                    <div class="skill-pct">82%</div>
+                </div>
+                <div class="skill-label">Singing</div>
+            </div>
+            <div class="skill-circle-card">
+                <div class="skill-ring">
+                    <svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="35"/><circle class="fg" cx="40" cy="40" r="35" style="stroke-dashoffset:22;stroke:var(--sky)"/></svg>
+                    <div class="skill-pct">90%</div>
+                </div>
+                <div class="skill-label">Teamwork</div>
+            </div>
+            <div class="skill-circle-card">
+                <div class="skill-ring">
+                    <svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="35"/><circle class="fg" cx="40" cy="40" r="35" style="stroke-dashoffset:26.4;stroke:var(--plum)"/></svg>
+                    <div class="skill-pct">88%</div>
+                </div>
+                <div class="skill-label">Creativity</div>
+            </div>
         </div>
-        <div class="skills-showcase">
-            <div class="skill-tile" data-aos="zoom-in" data-aos-delay="0">
-                <span class="skill-icon">📖</span>
-                <div class="skill-title">Academics</div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width:88%"></div>
-                </div>
-            </div>
-            <div class="skill-tile" data-aos="zoom-in" data-aos-delay="80">
-                <span class="skill-icon">🏃</span>
-                <div class="skill-title">Sports</div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width:92%"></div>
-                </div>
-            </div>
-            <div class="skill-tile" data-aos="zoom-in" data-aos-delay="160">
-                <span class="skill-icon">🎨</span>
-                <div class="skill-title">Art & Painting</div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width:85%"></div>
-                </div>
-            </div>
-            <div class="skill-tile" data-aos="zoom-in" data-aos-delay="240">
-                <span class="skill-icon">🎤</span>
-                <div class="skill-title">Singing</div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width:82%"></div>
-                </div>
-            </div>
-            <div class="skill-tile" data-aos="zoom-in" data-aos-delay="320">
-                <span class="skill-icon">🤝</span>
-                <div class="skill-title">Teamwork</div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width:90%"></div>
-                </div>
-            </div>
-            <div class="skill-tile" data-aos="zoom-in" data-aos-delay="400">
-                <span class="skill-icon">💡</span>
-                <div class="skill-title">Creativity</div>
-                <div class="skill-bar">
-                    <div class="skill-progress" style="width:88%"></div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div>
 
-    <!-- Lightbox Modal -->
-    <div class="lightbox-overlay" id="lightbox">
-        <div class="lightbox-close" id="lightboxClose">✕</div>
-        <img class="lightbox-img" id="lightboxImg" src="" alt="Certificate">
-        <div class="lightbox-hint">Click outside or press ESC to close</div>
+    <!-- Lightbox -->
+    <div class="modal-overlay" id="certModal">
+        <button class="modal-x" id="modalClose">✕</button>
+        <img class="modal-img" id="modalImg" src="" alt="Certificate">
+        <div class="modal-hint">Click outside or press ESC to close</div>
     </div>
 
     <footer>
-        <p>© 2026 <span class="footer-name">Devansh Kumar Kharwar</span> — Student Portfolio. All Rights Reserved.</p>
+        <p>© 2026 <span class="footer-accent">Devansh Kumar Kharwar</span> — Student Portfolio</p>
     </footer>
 
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script>
-        AOS.init({ once: true, duration: 700, easing: 'ease-out-cubic' });
-
-        // Ambient orb parallax
-        document.addEventListener('mousemove', e => {
-            const x = (e.clientX / window.innerWidth - .5) * 20;
-            const y = (e.clientY / window.innerHeight - .5) * 20;
-            document.querySelectorAll('.ambient-orb').forEach((o, i) => {
-                o.style.transform = `translate(${x * (i + 1) * .4}px, ${y * (i + 1) * .4}px)`;
-            });
-            const h = document.querySelector('.hero-content');
-            if (h) h.style.transform = `rotateX(${-y * .1}deg) rotateY(${x * .1}deg)`;
-        });
-
-        // Lightbox functionality
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightboxImg');
-        const lightboxClose = document.getElementById('lightboxClose');
-
-        document.querySelectorAll('.achievement-card[data-cert]').forEach(card => {
+        // Lightbox
+        const modal = document.getElementById('certModal');
+        const modalImg = document.getElementById('modalImg');
+        document.querySelectorAll('.ach-item[data-cert]').forEach(card => {
             card.addEventListener('click', () => {
-                lightboxImg.src = card.dataset.cert;
-                lightbox.classList.add('active');
+                modalImg.src = card.dataset.cert;
+                modal.classList.add('open');
                 document.body.style.overflow = 'hidden';
             });
         });
-
-        function closeLightbox() {
-            lightbox.classList.remove('active');
+        function closeModal() {
+            modal.classList.remove('open');
             document.body.style.overflow = '';
         }
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        modal.addEventListener('click', e => { if (e.target === modal) closeModal() });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal() });
 
-        lightboxClose.addEventListener('click', closeLightbox);
-        lightbox.addEventListener('click', e => {
-            if (e.target === lightbox) closeLightbox();
-        });
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') closeLightbox();
-        });
+        // Intersection Observer for skill rings animation
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.querySelectorAll('.fg').forEach(c => {
+                        c.style.transition = 'stroke-dashoffset 1.5s ease';
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+        document.querySelectorAll('.skill-circle-card').forEach(el => obs.observe(el));
     </script>
 </body>
-
 </html>
